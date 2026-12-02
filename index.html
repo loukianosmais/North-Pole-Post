@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>North Pole Post | Secret Santa</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,750&display=swap');
+:root{color-scheme:light;--green:#12392f;--deep:#102b25;--cream:#fff8e9;--gold:#ffda8b;--red:#a63243;--ink:#22352c;--muted:#52645a}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 12%,#285442 0%,var(--deep) 72%);color:var(--cream);font:16px 'DM Sans',system-ui,sans-serif}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:22px clamp(18px,5vw,75px);border-bottom:1px solid #fff3;z-index:1}
+.brand,.quiet{background:none;color:inherit;border:0;padding:5px;text-align:left}.brand{justify-self:start;font:750 clamp(17px,2.4vw,25px) Fraunces,Georgia,serif}.brand span,footer span{color:var(--gold)}.top .quiet{justify-self:end}
+.countdown{background:#08211ab0;border:1px solid #ffda8b70;padding:8px 14px;border-radius:30px;font-size:.81rem;font-weight:700;color:var(--gold);text-align:center}
+main{width:min(980px,calc(100% - 32px));margin:0 auto;z-index:1;flex:1;padding:clamp(35px,8vh,95px) 0 42px;outline:none}
+.hero{text-align:center;margin:auto}.hero h1{font-size:clamp(3.2rem,8vw,6.6rem);letter-spacing:-.06em;line-height:.98;margin:10px 0 18px}.hero h1 em{color:var(--gold);font-weight:600}.hero p{color:#f3e7d0;font-size:1.04rem}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0 0 12px}h1{font-size:clamp(2rem,6vw,3rem)}h2{font-size:1.6rem}h3{font-size:1.2rem}p{line-height:1.55}.hero-icon{font-size:3.2rem}
+.menu,.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:27px}
+.tile,.panel,.product,dialog{background:var(--cream);color:var(--ink);border:1px solid #eedcbb;border-radius:22px;box-shadow:0 12px 40px #06150f40}.tile{min-height:175px;padding:22px;text-align:left;transition:transform .2s}.tile:hover{transform:translateY(-4px)}.tile span{display:block;font-size:1.8rem;margin-bottom:12px}.tile p{margin:0;color:var(--muted)}
+.panel{padding:clamp(18px,4vw,34px);margin:0 auto 18px}.narrow{max-width:620px}.welcome{margin-top:24px;max-width:510px}.welcome p{color:var(--muted)}
+button,.button{font:inherit;font-weight:700;cursor:pointer;border:1px solid transparent;border-radius:11px;padding:10px 15px;text-decoration:none;display:inline-block}button:disabled{opacity:.6;cursor:wait}.primary{background:var(--red);color:white}.primary:hover{background:#842735}.secondary{background:#e8efe7;color:var(--green);border-color:#b9cbbd}.back{margin-bottom:16px;padding-left:0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+input,select{width:100%;margin-top:5px;padding:10px;font:inherit;border:1px solid #9fa99e;border-radius:9px;background:#fffdf7;color:var(--ink)}input[type=range]{accent-color:var(--red)}label{display:block;font-size:.9rem;font-weight:700}.form{display:grid;gap:13px}.form-grid,.person{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.person{padding:12px 0;border-top:1px solid #eedcbb}.person strong{grid-column:1/-1}.notice{font-size:.92rem;color:var(--muted)}.error{color:#9e2438;font-weight:700}.status{margin:8px 0}.notice:empty,.error:empty{display:none}
+.product{overflow:hidden;display:flex;flex-direction:column}.product img,.placeholder{width:100%;height:174px;object-fit:contain;background:#fff;display:grid;place-items:center}.placeholder{font-size:2rem}.product .details{padding:15px;display:grid;gap:10px;flex:1}.product h3{margin:0;overflow-wrap:anywhere}.product small{color:var(--muted)}.product .row{align-self:end}
+details{border-top:1px solid #eadabc;padding:12px 0}summary{cursor:pointer;font-weight:700}li{margin:5px 0}.done{text-align:center}.check{margin:5px auto 16px;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;font-size:45px;animation:pop .55s cubic-bezier(.15,.85,.3,1.35) both}@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+footer{z-index:1;text-align:center;color:#e5e3d2;padding:15px;font-size:.88rem}dialog{max-width:min(560px,calc(100% - 32px));padding:25px}dialog::backdrop{background:#091e1acc}
+.snow,.fly{position:fixed;inset:0;pointer-events:none;overflow:hidden}.snow i{position:absolute;background:#fff;border-radius:50%;top:-12px;animation:snow linear infinite}@keyframes snow{to{transform:translate(65px,105vh)}}.fly{inset:auto auto 55px 0;white-space:nowrap;overflow:visible;font-size:clamp(1.3rem,3vw,2.2rem);animation:fly 26s linear infinite;opacity:.72}@keyframes fly{from{transform:translateX(105vw) translateY(0)}to{transform:translateX(-280px) translateY(-17vh)}}
+:focus-visible{outline:3px solid #db9d3a;outline-offset:3px}
+@media(max-width:680px){.top{grid-template-columns:1fr 1fr}.countdown{grid-row:2;grid-column:1/-1;justify-self:center}.menu,.products{grid-template-columns:1fr}.tile{min-height:auto}.form-grid,.person{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.snow,.fly{display:none}}
+
+.mall-directory{margin-top:24px}.mall-directory h3{margin-top:18px}
+.retailer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:4px 18px;list-style:none;padding:0;margin:12px 0 0}.retailer-links a{color:var(--green);display:inline-block;padding:4px 0;overflow-wrap:anywhere}
+.menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+.event-card{border:1px solid #e8d9ba;border-radius:14px;padding:16px;margin-top:12px;background:#fffdf6}
+.event-card p{margin:6px 0}.event-card p:empty{display:none}.event-free{margin:12px 0}.event-free input{width:auto;margin-right:6px}
+@media(max-width:680px){.menu{grid-template-columns:1fr}}
+</style>
+  <script type='module'>
+// Use the HTTPS URL of your backend only after it has been deployed.
+const API_BASE = '';
+const retailers = {
+  'Fashion & Clothing': [
+    ['Zara','www.zara.com/gr/'],
+    ['H&M','www2.hm.com/el_gr/'],
+    ['Bershka','www.bershka.com/gr/'],
+    ['Pull&Bear','www.pullandbear.com/gr/'],
+    ['Stradivarius','www.stradivarius.com/gr/'],
+    ['Massimo Dutti','www.massimodutti.com/gr/'],
+    ['Oysho','www.oysho.com/gr/'],
+    ['Mango','shop.mango.com/gr/'],
+    ['Marks & Spencer','www.marksandspencer.com/gr/'],
+    ['Celestino','www.celestino.gr/'],
+    ['BSB','www.bsbfashion.com/'],
+    ['Lynne','www.lynneshop.com/'],
+    ['Toi&Moi','www.toi-moi.com/'],
+    ['attrattivo','www.attrattivo.gr/'],
+    ["'ALE",'www.ale.com.gr/'],
+    ['Access Fashion','www.accessfashion.eu/'],
+    ['Regalinas','www.regalinas.gr/'],
+    ['Funky Buddha','www.funky-buddha.com/'],
+    ['Edward Jeans','www.edward.gr/'],
+    ['Staff Gallery','www.staff-jeans.com/'],
+    ['Replay','www.replayjeans.com/gr/'],
+    ['Diesel','gr.diesel.com/'],
+    ["Levi’s",'www.levi.com/GR/en/'],
+    ['Lee','www.lee.com/'],
+    ['Wrangler','www.wrangler.com/'],
+    ['Tommy Hilfiger','gr.tommy.com/'],
+    ['Calvin Klein','www.calvinklein.gr/'],
+    ['Lacoste','www.lacoste.com/gr/'],
+    ['Gant','www.gant.gr/'],
+    ['Nautica','www.nautica.gr/'],
+    ['Napapijri','www.napapijri.gr/'],
+    ['The North Face','www.thenorthface.gr/'],
+    ['Columbia','www.columbiasportswear.gr/'],
+    ['Timberland','www.timberland.gr/'],
+    ['BOSS / HUGO','www.hugoboss.com/gr/'],
+    ['Ralph Lauren','www.ralphlauren.eu/gr/'],
+    ['Barbour','www.barbour.com/'],
+    ['Boggi Milano','www.boggi.com/'],
+    ['Brooks Brothers','www.brooksbrothers.eu/'],
+    ['Oxford Company','www.oxfordcompany.gr/'],
+    ['Navy & Green','www.navyandgreen.gr/'],
+    ['Vardas','www.vardas.gr/'],
+    ['The Bostonians','www.thebostonians.gr/'],
+    ['Prince Oliver','www.princeoliver.com/'],
+    ['Aristoteli Bitsiani','www.aristotelibitsiani.com/'],
+    ['Jack & Jones','www.jackjones.com/'],
+    ['Scotch & Soda','www.scotch-soda.com/'],
+    ['Superdry','www.superdry.com/'],
+    ['Guess','www.guess.eu/'],
+    ['Pinko','www.pinko.com/'],
+    ['Sandro','eu.sandro-paris.com/'],
+    ['Maje','eu.maje.com/'],
+    ['Twinset','www.twinset.com/'],
+    ['Max Mara','gr.maxmara.com/'],
+    ['Weekend Max Mara','gr.weekendmaxmara.com/'],
+    ['Marina Rinaldi','gr.marinarinaldi.com/'],
+    ['Carolina Herrera','www.carolinaherrera.com/'],
+    ['COS','www.cos.com/'],
+    ['GAP','www.gap.com.gr/'],
+    ['United Colors of Benetton','gr.benetton.com/'],
+    ['Sisley','gr.sisley.com/'],
+    ['Tezenis','www.tezenis.com/gr/'],
+    ['Intimissimi','www.intimissimi.com/gr/'],
+    ['Calzedonia','www.calzedonia.com/gr/'],
+    ['Triumph','gr.triumph.com/'],
+    ['Hunkemöller','www.hunkemoller.com/'],
+    ["Victoria’s Secret",'www.victoriassecret.gr/'],
+    ['Yamamay','www.yamamay.com/'],
+    ['Minervas','www.minerva.gr/'],
+    ['Happy Socks','www.happysocks.com/'],
+  ],
+  Sportswear: [
+    ['Nike','www.nike.com/gr/'],
+    ['Adidas','www.adidas.gr/'],
+    ['Puma','eu.puma.com/gr/'],
+    ['Under Armour','www.underarmour.gr/'],
+    ['New Balance','www.newbalance.gr/'],
+    ['Asics','www.asics.com/gr/'],
+    ['Vans','www.vans.gr/'],
+    ['Converse','www.converse.gr/'],
+    ['Intersport','www.intersport.gr/'],
+    ['Cosmos Sport','www.cosmossport.gr/'],
+    ['Zakcret Sports','www.zakcret.gr/'],
+    ['JD Sports','www.jdsports.gr/'],
+    ['Foot Locker','www.footlocker.gr/'],
+    ['Sneaker10','www.sneaker10.gr/'],
+    ['Sneaker Cage','www.sneakercage.gr/'],
+    ['Buzz Sneaker Station','www.buzzsneakers.gr/'],
+    ['Runner Store','www.runnerstore.gr/'],
+    ['ena athletics','www.enaathletics.com/'],
+    ['lululemon','www.eu.lululemon.com/'],
+    ['Bodytalk','www.bodytalk.com/'],
+    ['Admiral','www.admiralsport.shop/'],
+  ],
+  Footwear: [
+    ['Kalogirou','www.kalogirou.com/'],
+    ['Tsakiris Mallas','www.tsakirismallas.gr/'],
+    ['Migato','www.migato.com/'],
+    ['Haralas','www.haralas.gr/'],
+    ['Nak Shoes','www.nak.gr/'],
+    ['Camper','www.camper.com/el_GR/'],
+    ['Geox','www.geox.com/'],
+    ['Parex','www.parex.gr/'],
+    ['Tamaris','tamaris.com/el-GR/'],
+    ['Envieshoes','www.envieshoes.gr/'],
+    ['Karida 1912','www.karida1912.com/'],
+    ['Anatomika Sakellari','www.anatomikasakellari.gr/'],
+    ['Crocs','www.crocs.gr/'],
+    ['Havaianas','www.havaianas-store.com/'],
+    ['Steve Madden','www.stevemadden.gr/'],
+    ['Kurt Geiger','www.kurtgeiger.com/'],
+  ],
+  'Kids & Toys': [
+    ['DPAM (Du Pareil au Même)','www.dpam.gr/'],
+    ['Orchestra','gr.shop-orchestra.com/'],
+    ['Lapin House','www.lapinhouse.com/'],
+    ['Alouette','www.alouette.gr/'],
+    ['Mayoral','www.mayoral.com/gr/'],
+    ['Petit Bateau','www.petit-bateau.gr/'],
+    ['Prenatal','www.prenatal.gr/'],
+    ['Mothercare','www.mothercare.gr/'],
+    ['Moustakas Toys','www.moustakastoys.gr/'],
+    ['Jumbo','www.e-jumbo.gr/'],
+    ['LEGO Store','www.brickshop.gr/'],
+    ['Playmobil','www.playmobil.com/el-gr/'],
+  ],
+  'Beauty & Cosmetics': [
+    ['Sephora','www.sephora.gr/'],
+    ['Hondos Center','www.hondoscenter.com/'],
+    ['Galerie de Beauté','www.galeriedebeaute.gr/'],
+    ['attica Beauty','www.atticadps.gr/'],
+    ['MAC Cosmetics','www.maccosmetics.gr/'],
+    ['Kiko Milano','www.kikocosmetics.com/'],
+    ['NYX Professional Makeup','www.nyxcosmetics.gr/'],
+    ['Inglot','www.inglot.gr/'],
+    ['Dust + Cream','www.dustandcream.gr/'],
+    ['Lush','www.lush.com/gr/'],
+    ['The Body Shop','www.thebodyshop.gr/'],
+    ['Fresh Line','www.freshline.gr/'],
+    ['Korres','www.korres.com/'],
+    ['Apivita','www.apivita.com/hellas/'],
+    ['Jo Malone London','www.jomalone.gr/'],
+    ['Molton Brown','www.moltonbrown.co.uk/'],
+    ['Yves Rocher','www.yves-rocher.gr/'],
+    ['Rituals','www.rituals.com/'],
+  ],
+  'Tech, Books & Department Stores': [
+    ['attica Department Store','www.atticadps.gr/'],
+    ['Public','www.public.gr/'],
+    ['Kotsovolos','www.kotsovolos.gr/'],
+    ['Plaisio','www.plaisio.gr/'],
+    ['Germanos','www.germanos.gr/'],
+    ['Cosmote','www.cosmote.gr/'],
+    ['Vodafone','www.vodafone.gr/'],
+    ['Nova','nova.gr/'],
+    ['iStorm','www.istorm.gr/'],
+    ['Xiaomi Store','www.mistore-greece.gr/'],
+    ['Samsung','www.samsung.com/gr/'],
+    ['Sony Center','www.sonycenter.gr/'],
+    ['Dell Exclusive Store','www.dell.com/el-gr/'],
+    ['IQOS','gr.iqos.com/'],
+    ['Ianos','www.ianos.gr/'],
+    ['Eleftheroudakis','www.books.gr/'],
+    ['Evripidis','www.evripidis.gr/'],
+  ],
+  'Home & Gifts': [
+    ['IKEA','www.ikea.gr/'],
+    ['Zara Home','www.zarahome.com/gr/'],
+    ['H&M Home','www2.hm.com/el_gr/home.html'],
+    ['JYSK','jysk.gr/'],
+    ['Flying Tiger Copenhagen','flyingtiger.com/'],
+    ['Miniso','www.miniso.gr/'],
+    ['Cook-Shop','www.cookshop.gr/'],
+    ['Parousiasi','www.parousiasi.gr/'],
+    ['Nef-Nef Homeware','www.nef-nef.gr/'],
+    ['Das Home','www.dashome.gr/'],
+    ['Guy Laroche Home','www.guylarochehome.gr/'],
+    ['Pennie','www.pennie.gr/'],
+    ['Nespresso','www.nespresso.com/gr/'],
+    ['Tefal','www.tefal.gr/'],
+  ],
+  'Accessories, Bags, Jewelry & Eyewear': [
+    ['KEM','www.kemgroup.gr/'],
+    ['Bag Stories','www.bagstories.gr/'],
+    ['Doca','www.doca.gr/'],
+    ['Axel','www.axelaccessories.com/'],
+    ['Samsonite','www.samsonite.gr/'],
+    ['Tumi','www.tumi.com/'],
+    ['Coccinelle','www.coccinelle.com/'],
+    ['Folli Follie','www.follifollie.gr/'],
+    ['Pandora','www.pandorashop.gr/'],
+    ['Swarovski','www.swarovski.com/el-GR/'],
+    ['Swatch','www.swatch.com/el-gr/'],
+    ['Anna Maria Mazaraki','www.annamariamazaraki.gr/'],
+    ['Oxette','www.oxette.gr/'],
+    ['Loisir','www.loisir.gr/'],
+    ['Bijou Brigitte','www.bijou-brigitte.com/'],
+    ['Li-LA-LO','www.lilalo.gr/'],
+    ['Kessaris','www.kessaris.gr/'],
+    ['Lalaounis','www.iliaslalaounis.eu/'],
+    ['Venetia Vildiridis','www.venetiavildiridis.com/'],
+    ['Oroloi.gr','www.oroloi.gr/'],
+    ['Time Center','www.timecenter.gr/'],
+    ['Occhio Papavassiliou','www.occhiopapavassiliou.gr/'],
+    ['Optical Papadiamantopoulos','www.optical.gr/'],
+    ['Panaidis Eyewear Boutique','www.panaidis.gr/'],
+    ['Eye Q Sykaras','www.eyeq.gr/'],
+    ['GrandOptical','www.grandoptical.gr/'],
+    ['Myopia Optical Centers','www.myopia.gr/'],
+  ],
+};
+
+const events = [
+  {
+    id: 'pedion-2026', name: 'Protergia Christmas Village', city: 'Athens', type: 'Village',
+    venue: 'Pedion tou Areos', from: '2026-11-28', until: '2027-01-07', admission: 'Free admission', free: true,
+    hours: 'Weekdays 16:30–22:00 · weekends 10:00–22:00',
+    description: 'A festive village in the park, with seasonal activities and a Christmas tree lighting on 3 December at 19:30.',
+    source: 'https://www.patt.gov.gr/6-%CE%B5%CE%BD%CE%B7%CE%BC%CE%B5%CF%81%CF%89%CF%83%CE%B7/6-1-%CE%B5%CE%BD%CE%B7%CE%BC%CE%B5%CF%81%CF%89%CF%83%CE%B7-%CE%B3%CF%81%CE%B1%CF%86%CE%B5%CE%AF%CE%BF-%CF%84%CF%8D%CF%80%CE%BF%CF%85/dt-perifereiaw-attikhw/nikos-chardalias-an-sas-rotisoun-pou-tha-kanete-christougenna-fetos-i-apantisi-einai-mia-sto-protergia-christougenniatiko-chorio-tis-perifereias-attikis-sto-pedion-tou-areos/',
+  },
+  {
+    id: 'factory-2026', name: 'Christmas Factory', city: 'Athens', type: 'Festival',
+    venue: 'Technopolis, City of Athens', from: '2026-11-21', until: '2027-01-06', admission: 'Tickets from €5', free: false,
+    hours: 'Check the official booking calendar for opening days and times.',
+    description: 'Interactive workshops and a festive theatre programme at Technopolis.',
+    source: 'https://www.thechristmasfactory.gr/el',
+  },
+  {
+    id: 'milos-2026', name: 'Mill of the Elves', city: 'Trikala', type: 'Village',
+    venue: 'Matsopoulos Park', from: '2026-11-20', until: '2027-01-06', admission: 'Free admission and activities', free: true,
+    hours: 'Daily 10:00–22:00', description: 'A Christmas village with a Wizard of Oz theme.',
+    source: 'https://www.milosxotikon.gr/',
+  },
+  {
+    id: 'drama-2026', name: 'Oneiroupoli', city: 'Drama', type: 'Village',
+    venue: 'Municipal Garden, Drama', from: '2026-12-04', until: '2027-01-03', admission: 'Free admission and activities', free: true,
+    hours: '4 Dec 10:00–21:00 · weekdays 7–23 Dec 10:00–14:00 and 17:00–21:00 · 24 Dec–3 Jan 10:00–21:00. See programme for other dates.',
+    description: 'Santa’s village with family activities and performances.',
+    source: 'https://dimos-dramas.gr/wp-content/uploads/2026/11/oneiroupoli-programma-2026-2027-1.pdf#page=19',
+  },
+  {
+    id: 'thessaloniki-2026', name: 'Thessaloniki Christmas Market', city: 'Thessaloniki', type: 'Market',
+    venue: 'Aristotelous Street, behind the Venizelos statue', from: '2026-12-09', until: '2027-01-07', admission: 'Admission details not published', free: null,
+    hours: 'Opening hours not published in the city announcement.',
+    description: 'Seasonal stalls in central Thessaloniki.',
+    source: 'https://thessaloniki.gr/%CE%B1%CE%BD%CE%B1%CF%81%CF%84%CE%B7%CF%83%CE%B7-%CF%80%CF%81%CE%BF%CE%BA%CE%B7%CF%81%CF%85%CE%BE%CE%B7%CF%82-%CE%B3%CE%B9%CE%B1-%CF%84%CE%B7%CE%BD-%CE%B5%CF%80%CE%B9%CE%BB%CE%BF%CE%B3%CE%B7-%CF%83/',
+  },
+];
+
+const getEvent = id => events.find(event => event.id === id);
+function listEvents(now = new Date()) {
+  const localDay = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Athens' }).format(now);
+  return events.filter(event => event.until >= localDay);
+}
+
+
+
+const view = document.querySelector('#view');
+const terms = document.querySelector('#terms');
+const sound = document.querySelector('#sound');
+const back = '<button type="button" class="quiet back" data-go="menu">← Back to Menu</button>';
+const config = { inviteRequired: false };
+let token = localStorage.getItem('santa-token') || '';
+let account;
+let accountNotice = '';
+let screen = '';
+let afterLogin = 'menu';
+let activeDraw;
+let visit = 0;
+const drafts = { people: [] };
+
+function render(name, html) {
+  visit++;
+  screen = name;
+  view.innerHTML = html;
+  view.focus();
+}
+
+async function api(path, data) {
+  if (!API_BASE && location.hostname.endsWith('.github.io')) {
+    throw new Error('The account server is not connected yet.');
+  }
+  const response = await fetch(API_BASE + '/api/' + path, {
+    method: data === undefined ? 'GET' : 'POST',
+    headers: {
+      ...(token ? { Authorization: 'Bearer ' + token } : {}),
+      ...(data === undefined ? {} : { 'Content-Type': 'application/json' }),
+    },
+    body: data === undefined ? undefined : JSON.stringify(data),
+  });
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    throw new Error('The server did not return application data. Check the backend connection.');
+  }
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error('The server returned an empty or invalid response.');
+  }
+  if (!response.ok) {
+    if (response.status === 401 && token) {
+      clearAccount();
+      auth();
+    }
+    throw new Error(result?.error || 'The server is unavailable.');
+  }
+  return result;
+}
+
+function clearAccount() {
+  token = '';
+  account = undefined;
+  accountNotice = '';
+  activeDraw = undefined;
+  drafts.people = [];
+  delete drafts.id;
+  localStorage.removeItem('santa-token');
+}
+
+const tiles = [
+  ['draw', '🎁', 'Secret Santa', 'Draw names and send each guest a private email.'],
+  ['finder', '✨', 'Present Finder', 'Explore gifts from official stores serving Greece.'],
+  ['events', '🎄', 'Christmas Events', 'Find Christmas villages, markets and festivals across Greece.'],
+  ['settings', '🔔', 'Settings', 'Adjust music, revisit draws and open saved gifts.'],
+];
+
+function start() {
+  if (localStorage.getItem('santa-terms') === '1') return menu();
+  render('welcome', `
+    <div class="hero"><div class="hero-icon">🎁</div><h1>A little Christmas <em>magic.</em></h1>
+    <p>Draw Secret Santa names and find gifts worth wrapping.</p></div>
+    <section class="panel welcome"><h2>Before we get gifting</h2>
+    <p>Please review and accept the Terms &amp; Privacy notice to enter.</p>
+    <div class="row"><button id="accept" class="primary">Accept &amp; Enter</button>
+    <button class="secondary" data-terms>Read Terms</button></div></section>`);
+  document.querySelector('#accept').onclick = () => {
+    localStorage.setItem('santa-terms', '1');
+    menu();
+  };
+}
+
+function menu() {
+  if (localStorage.getItem('santa-terms') !== '1') return start();
+  render('menu', `<div class="hero"><div class="hero-icon">🎄</div><h1>Let’s get <em>gifting.</em></h1>
+  <p>Pick your next Christmas mission.</p></div><div class="menu">${tiles.map(([id, icon, title, copy]) =>
+    `<button class="tile" data-go="${id}"><span aria-hidden="true">${icon}</span><h2>${title}</h2><p>${copy}</p></button>`).join('')}</div>`);
+}
+
+function connect(destination) {
+  if (destination === 'menu') return menu();
+  if (destination === 'settings') return settings();
+  if (destination === 'events') return christmasEvents();
+  if (!account) {
+    afterLogin = destination;
+    return auth();
+  }
+  if (destination === 'draw') return drawCount();
+  if (destination === 'finder') return finder();
+}
+
+function errorBox() { return '<p class="error status" role="alert"></p>'; }
+
+function submit(form, handler) {
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const button = form.querySelector('[type=submit]');
+    const error = form.querySelector('[role=alert]');
+    if (button.disabled) return;
+    button.disabled = true;
+    if (error) error.textContent = '';
+    try { await handler(new FormData(form)); }
+    catch (failure) { if (error) error.textContent = failure.message; }
+    finally { button.disabled = false; }
+  };
+}
+
+function auth(register = false) {
+  render('auth', back + `<section class="panel narrow"><h1>${register ? 'Create account' : 'Sign in'}</h1>
+  <p class="notice">Access your draws and saved gifts from any device.</p>
+  <form class="form"><label>Email<input name="email" type="email" autocomplete="email" required></label>
+  <label>Password<input name="password" type="password" autocomplete="${register ? 'new-password' : 'current-password'}" minlength="10" maxlength="200" required></label>
+  ${register && config.inviteRequired ? '<label>Organizer access code<input name="invite" type="password" required></label>' : ''}
+  ${errorBox()}<div class="row"><button type="submit" class="primary">${register ? 'Create account' : 'Sign in'}</button>
+  <button type="button" id="switch" class="secondary">${register ? 'I have an account' : 'Create an account'}</button></div></form></section>`);
+  document.querySelector('#switch').onclick = () => auth(!register);
+  submit(view.querySelector('form'), async data => {
+    const current = visit;
+    const result = await api(register ? 'register' : 'login', Object.fromEntries(data));
+    if (visit !== current) return;
+    token = result.token;
+    account = result.email;
+    localStorage.setItem('santa-token', token);
+    if (register) {
+      accountNotice = {
+        sent: 'Account created. We sent a welcome email.',
+        simulated: 'Account created. Welcome email was simulated.',
+        unavailable: 'Account created. Welcome email delivery could not be confirmed.',
+      }[result.welcomeEmail] || 'Account created.';
+      if (afterLogin !== 'settings') {
+        connect(afterLogin);
+        const notice = document.createElement('p');
+        notice.setAttribute('role', 'status');
+        notice.textContent = accountNotice;
+        view.prepend(notice);
+        return;
+      }
+    }
+    connect(afterLogin);
+  });
+}
+
+function drawCount() {
+  if (activeDraw) return drawProgress(activeDraw);
+  render('draw-count', back + `<section class="panel narrow"><h1>Secret Santa</h1>
+  <form class="form"><label>How many people are joining?
+  <input name="count" type="number" min="2" max="40" step="1" value="${drafts.people.length || 4}" required></label>
+  <div><button type="submit" class="primary">Continue</button></div></form></section>`);
+  submit(view.querySelector('form'), data => drawPeople(Number(data.get('count'))));
+}
+
+function drawPeople(count) {
+  render('draw-people', back + `<section class="panel narrow"><h1>Who’s on the list?</h1>
+  <p class="notice">Each person will receive an individual email with the name of their gift recipient.</p>
+  ${config.demo ? '<p class="notice">Demo mode · email delivery is simulated.</p>' : ''}
+  <form class="form">${Array.from({ length: count }, (_, index) =>
+    `<div class="person"><strong>Participant ${index + 1}</strong>
+    <label>Name<input name="name" maxlength="80" required></label>
+    <label>Email<input name="email" type="email" maxlength="254" required></label></div>`).join('')}
+  ${errorBox()}<div class="row"><button type="submit" class="primary">Complete</button>
+  <button type="button" id="change-count" class="secondary">Change count</button></div></form></section>`);
+  const form = view.querySelector('form');
+  const save = data => {
+    const emails = data.getAll('email');
+    drafts.people = data.getAll('name').map((name, index) => ({ name, email: emails[index] }));
+  };
+  drafts.people.slice(0, count).forEach(({ name, email }, index) => {
+    form.querySelectorAll('[name=name]')[index].value = name;
+    form.querySelectorAll('[name=email]')[index].value = email;
+  });
+  form.oninput = () => save(new FormData(form));
+  document.querySelector('#change-count').onclick = drawCount;
+  submit(form, async data => {
+    save(data);
+    const current = visit;
+    drafts.id ??= crypto.randomUUID();
+    const draw = await api('draws', { id: drafts.id, participants: drafts.people });
+    drafts.people = [];
+    delete drafts.id;
+    activeDraw = draw.id;
+    if (visit === current) drawProgress(draw.id);
+  });
+}
+
+const statusText = {
+  queued: 'Queued', sending: 'Sending', sent: 'Sent', simulated: 'Simulated',
+  failed: 'Rejected · can retry', uncertain: 'Delivery unconfirmed',
+};
+
+function showDeliveries(parent, draw) {
+  const list = document.createElement('ul');
+  for (const person of draw.participants) {
+    const li = document.createElement('li');
+    li.textContent = person.name + ' · ' + statusText[person.status];
+    list.append(li);
+  }
+  parent.append(list);
+}
+
+async function drawProgress(id) {
+  render('progress', `<section class="panel narrow done"><h1 id="progress-title">Sending your Secret Santa emails…</h1>
+  <div id="progress-status" aria-live="polite"></div><button class="primary" data-go="menu">Back to Menu</button></section>`);
+  const current = visit;
+  const panel = view.querySelector('.panel');
+  const heading = panel.querySelector('h1');
+  const note = panel.querySelector('#progress-status');
+  await refresh();
+
+  async function refresh() {
+    try {
+      const draw = (await api('draws')).find(item => item.id === id);
+      if (current !== visit) return;
+      if (!draw) throw new Error('This draw is unavailable.');
+      if (draw.participants.some(person => ['queued', 'sending'].includes(person.status))) setTimeout(refreshIfCurrent, 1200);
+      else finish(draw);
+    } catch (error) { unavailable(error); }
+  }
+  function refreshIfCurrent() { if (current === visit) refresh(); }
+  function unavailable(error) {
+    if (current !== visit) return;
+    heading.textContent = 'Could not refresh delivery status';
+    note.textContent = error.message + ' You can check Draw History in Settings.';
+    activeDraw = undefined;
+  }
+  function finish(draw) {
+    activeDraw = undefined;
+    if (draw.participants.every(person => ['sent', 'simulated'].includes(person.status))) {
+      const check = document.createElement('div');
+      check.className = 'check';
+      check.setAttribute('aria-hidden', 'true');
+      check.textContent = '✓';
+      panel.prepend(check);
+      heading.textContent = 'Completed';
+      note.textContent = draw.simulated ? 'Demo draw complete. No emails were sent.' : 'Each participant’s private assignment was sent.';
+    } else {
+      heading.textContent = 'Check delivery status';
+      showDeliveries(note, draw);
+      note.append('See Draw History in Settings for retry options.');
+    }
+  }
+}
+
+const selects = {
+  age: ['Age group', ['Baby', 'Kids', 'Teen', 'Adult', 'Senior']],
+  recipient: ['Recipient', ['Women', 'Men', 'Girls', 'Boys', 'Unisex']],
+  category: ['Gift type', ['Accessories', 'Board games', 'Clothing', 'Electronics', 'Home & kitchen', 'Shoes']],
+  hobby: ['Hobby', ['Cooking', 'Fashion', 'Gaming', 'Home', 'Outdoors', 'Sports', 'Tech', 'Travel']],
+  sort: ['Sort by', [['price', 'Lowest price'], ['-price', 'Highest price']]],
+};
+
+function finder() {
+  render('finder', back + `<section class="panel"><h1>Present Finder</h1>
+  <p class="notice">Selected gifts from official stores serving Greece. Prices are indicative. Check current prices, stock and delivery at the store.</p>
+  <form class="form"><div class="form-grid">
+  <label>Keywords<input name="keywords" maxlength="60" placeholder="e.g. coffee mug"></label>
+  <label>Maximum budget (€)<input name="budget" type="number" min="1" max="10000" step="0.01"></label>
+  ${Object.entries(selects).map(([name, [label, choices]]) => `<label>${label}<select name="${name}">
+  <option value="">${name === 'sort' ? 'Best match' : 'Any'}</option>${choices.map(choice => {
+    const [value, display] = Array.isArray(choice) ? choice : [choice, choice];
+    return `<option value="${value}">${display}</option>`;
+  }).join('')}</select></label>`).join('')}
+  </div>${errorBox()}<div><button type="submit" class="primary">Find Gifts</button></div></form></section>
+  <div id="results" aria-live="polite"></div>
+<section class="panel mall-directory" aria-labelledby="mall-heading">
+  <h2 id="mall-heading">More stores to explore</h2>
+  <p class="notice">Browse retailer websites for more gifts. Check shipping to your address at the store.</p>
+  <div id="retailer-list"></div>
+  <h3>Official mall directories</h3>
+  <div class="row">
+    <a class="button secondary" href="https://goldenhall.gr/en/shopping/stores" target="_blank" rel="noopener noreferrer">Golden Hall</a>
+    <a class="button secondary" href="https://themallathens.gr/en/shopping/stores" target="_blank" rel="noopener noreferrer">The Mall Athens</a>
+    <a class="button secondary" href="https://www.athensmetromall.gr/en/stores/" target="_blank" rel="noopener noreferrer">Athens Metro Mall</a>
+    <a class="button secondary" href="https://mediterraneancosmos.gr/en/shopping/stores" target="_blank" rel="noopener noreferrer">Mediterranean Cosmos</a>
+    <a class="button secondary" href="https://designeroutletathens.gr/en/shopping/stores" target="_blank" rel="noopener noreferrer">Designer Outlet Athens</a>
+  </div>
+</section>`);
+  const results = document.querySelector('#results');
+  renderRetailers(document.querySelector('#retailer-list'));
+  let favorites;
+  const current = visit;
+  submit(view.querySelector('form'), data => loadProducts(new URLSearchParams(data)));
+  loadProducts(new URLSearchParams());
+
+  async function loadProducts(params) {
+    results.textContent = 'Looking for gifts…';
+    try {
+      favorites ??= new Set((await api('favorites')).map(item => item.id));
+      const data = await api('products?' + params);
+      if (current !== visit) return;
+      results.replaceChildren();
+      if (data.items.length) results.append(productGrid(data.items, favorites));
+      else results.textContent = 'No gifts match these filters. Try broadening your search.';
+    } catch (error) { results.textContent = error.message; }
+  }
+}
+
+function renderRetailers(container) {
+  for (const [category, stores] of Object.entries(retailers)) {
+    const group = document.createElement('details');
+    const heading = document.createElement('summary');
+    heading.textContent = category;
+    const links = document.createElement('ul');
+    links.className = 'retailer-links';
+    for (const [name, address] of stores) {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      link.textContent = name;
+      link.href = 'https://' + address;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      row.append(link);
+      links.append(row);
+    }
+    group.append(heading, links);
+    container.append(group);
+  }
+}
+
+function productGrid(items, favorites, removing = false) {
+  const grid = document.createElement('div');
+  grid.className = 'products';
+  for (const item of items) {
+    const card = document.createElement('article');
+    card.className = 'product';
+    const photo = document.createElement('div');
+    photo.className = 'placeholder';
+    photo.textContent = ({ Accessories: '🎒', 'Board games': '🎲', Clothing: '🧣', Electronics: '🖱️', 'Home & kitchen': '☕', Shoes: '👟' })[item.category] || '🎁';
+    photo.setAttribute('aria-hidden', 'true');
+    const details = document.createElement('div');
+    details.className = 'details';
+    details.innerHTML = '<h3></h3><strong></strong><small></small><div class="row"></div><small role="status"></small>';
+    details.querySelector('h3').textContent = item.title;
+    details.querySelector('strong').textContent = new Intl.NumberFormat('en', { style: 'currency', currency: item.currency }).format(item.amount);
+    details.querySelector('small').textContent = [item.seller, item.category, item.seller === 'Public' ? 'Choose the offer sold by Public' : ''].filter(Boolean).join(' · ');
+    const row = details.querySelector('.row');
+    if (item.url.startsWith('https://')) {
+      const buy = document.createElement('a');
+      buy.className = 'button primary';
+      buy.href = item.url;
+      buy.target = '_blank';
+      buy.rel = 'noopener noreferrer';
+      buy.textContent = 'Shop at ' + item.seller;
+      row.append(buy);
+    }
+    const favorite = document.createElement('button');
+    favorite.className = 'secondary';
+    const label = () => {
+      favorite.textContent = favorites.has(item.id) ? (removing ? 'Remove' : '♥ Saved') : '♡ Save';
+      favorite.setAttribute('aria-pressed', String(favorites.has(item.id)));
+    };
+    label();
+    favorite.onclick = async () => {
+      favorite.disabled = true;
+      const status = details.querySelector('[role=status]');
+      status.textContent = '';
+      try {
+        const remove = favorites.has(item.id);
+        await api('favorites', { id: item.id, remove });
+        if (remove) favorites.delete(item.id);
+        else favorites.add(item.id);
+        label();
+        if (remove && removing) {
+          card.remove();
+          if (!grid.children.length) grid.replaceWith('No saved gifts yet.');
+        }
+      } catch (error) { status.textContent = error.message; }
+      finally { favorite.disabled = false; }
+    };
+    row.append(favorite);
+    card.append(photo, details);
+    grid.append(card);
+  }
+  return grid;
+}
+
+function eventList(parent, entries, saved, archived = false) {
+  parent.replaceChildren();
+  if (!entries.length) {
+    parent.textContent = archived ? 'No saved events yet.' : 'No events match these filters.';
+    return;
+  }
+  for (const { id, event } of entries) {
+    const card = document.createElement('article');
+    card.className = 'event-card';
+    const title = document.createElement('h3');
+    title.textContent = event?.name || 'Event removed from the catalogue';
+    card.append(title);
+    const actions = document.createElement('div');
+    actions.className = 'row';
+    if (event) {
+      const format = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
+      const lines = [
+        event.type + ' · ' + event.venue + ' · ' + event.city,
+        format.format(new Date(event.from)) + ' – ' + format.format(new Date(event.until)),
+        event.admission, event.hours, event.description,
+      ];
+      for (const line of lines) {
+        const p = document.createElement('p');
+        p.textContent = line;
+        card.append(p);
+      }
+      const directions = 'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(event.venue + ', ' + event.city + ', Greece');
+      for (const [label, url] of [['Official programme', event.source], ['Get Directions', directions]]) {
+        const link = document.createElement('a');
+        link.className = 'button secondary';
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = label;
+        actions.append(link);
+      }
+    }
+    const button = document.createElement('button');
+    button.className = 'primary';
+    const label = () => {
+      button.textContent = saved.has(id) ? 'Remove from saved' : 'Save Event';
+      button.setAttribute('aria-pressed', String(saved.has(id)));
+    };
+    label();
+    const status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    button.onclick = async () => {
+      if (!account) {
+        afterLogin = 'events';
+        auth();
+        return;
+      }
+      button.disabled = true;
+      status.textContent = '';
+      try {
+        const remove = saved.has(id);
+        await api('saved-events', { id, remove });
+        if (remove) saved.delete(id);
+        else saved.add(id);
+        label();
+        if (archived && remove) {
+          card.remove();
+          if (!parent.children.length) parent.textContent = 'No saved events yet.';
+        } else {
+          status.textContent = remove ? 'Event removed.' : 'Event saved to your account.';
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    };
+    actions.append(button);
+    card.append(actions, status);
+    parent.append(card);
+  }
+}
+
+async function christmasEvents() {
+  render('events', back + `<section class="panel"><h1>Christmas Events</h1>
+    <p class="notice">Christmas villages, markets and festivals in Greece. Check the organisers’ programmes before travelling.</p>
+    <div class="form-grid">
+      <label>City<select id="events-city"><option value="">All cities</option></select></label>
+      <label>Event type<select id="events-type"><option value="">All types</option></select></label>
+    </div>
+    <label class="event-free"><input type="checkbox" id="events-free"> Free admission only</label>
+    <div id="events-list" aria-live="polite">Loading events…</div>
+  </section>`);
+  const current = visit;
+  const list = view.querySelector('#events-list');
+  const city = view.querySelector('#events-city');
+  const type = view.querySelector('#events-type');
+  const free = view.querySelector('#events-free');
+  try {
+    let events = listEvents();
+    if (API_BASE || !location.hostname.endsWith('.github.io')) {
+      try {
+        const latest = await api('events');
+        if (Array.isArray(latest)) events = latest;
+      } catch {
+        // Keep the bundled catalogue available if the backend is offline.
+      }
+    }
+    if (visit !== current) return;
+    const saved = new Set();
+    if (account) {
+      try {
+        for (const item of await api('saved-events')) saved.add(item.id);
+      } catch {
+        if (visit === current) {
+          const notice = document.createElement('p');
+          notice.className = 'notice';
+          notice.textContent = 'Saved events could not be loaded.';
+          list.before(notice);
+        }
+      }
+    }
+    if (visit !== current) return;
+    for (const [select, key] of [[city, 'city'], [type, 'type']]) {
+      for (const value of [...new Set(events.map(event => event[key]))].sort()) select.add(new Option(value, value));
+    }
+    function filter() {
+      const matching = events.filter(event =>
+        (!city.value || event.city === city.value) &&
+        (!type.value || event.type === type.value) &&
+        (!free.checked || event.free === true));
+      eventList(list, matching.map(event => ({ id: event.id, event })), saved);
+    }
+    for (const control of [city, type, free]) control.onchange = filter;
+    filter();
+  } catch (error) {
+    list.textContent = error.message;
+  }
+}
+
+function settings() {
+  render('settings', back + `<section class="panel"><h1>Settings</h1>
+  <label>Music volume <output id="volume-label">${volume}%</output>
+  <input id="volume" type="range" min="0" max="100" value="${volume}"></label>
+  <div class="row"><button id="account-action" class="secondary">${account ? 'Sign Out' : 'Sign In'}</button>
+  ${account ? '' : '<button id="create-account" class="primary">Create Account</button>'}
+  <span id="account-email" class="notice"></span></div><p id="account-notice" class="notice" role="status"></p></section>
+  <section class="panel"><h2>Draw History</h2><div id="history"></div></section>
+  <section class="panel"><h2>Saved Gifts</h2><div id="saved"></div></section><section class="panel"><h2>Saved Events</h2><div id="saved-events"></div></section>`);
+  document.querySelector('#volume').oninput = event => {
+    volume = Number(event.target.value);
+    localStorage.setItem('santa-volume', String(volume));
+    document.querySelector('#volume-label').textContent = volume + '%';
+    updateGain();
+  };
+  document.querySelector('#account-email').textContent = account || '';
+  document.querySelector('#account-notice').textContent = accountNotice;
+  if (!account) {
+    document.querySelector('#create-account').onclick = () => {
+      afterLogin = 'settings';
+      auth(true);
+    };
+  }
+  document.querySelector('#account-action').onclick = async event => {
+    if (!account) { afterLogin = 'settings'; auth(); return; }
+    event.target.disabled = true;
+    try {
+      await api('logout', {});
+      clearAccount();
+      settings();
+    } catch (error) {
+      event.target.disabled = false;
+      const label = document.querySelector('#account-email');
+      if (label) label.textContent = error.message;
+    }
+  };
+  const history = document.querySelector('#history');
+  const saved = document.querySelector('#saved');
+  const savedEvents = document.querySelector('#saved-events');
+  if (account) {
+    api('saved-events').then(entries => eventList(savedEvents, entries, new Set(entries.map(entry => entry.id)), true))
+      .catch(error => { savedEvents.textContent = error.message; });
+  } else {
+    savedEvents.textContent = 'Sign in to see your saved events.';
+  }
+  if (!account) {
+    history.textContent = 'Sign in to see your draws.';
+    saved.textContent = 'Sign in to see your saved gifts.';
+    return;
+  }
+  loadHistory();
+  api('favorites').then(items => {
+    if (items.length) saved.append(productGrid(items, new Set(items.map(item => item.id)), true));
+    else saved.textContent = 'No saved gifts yet.';
+  }).catch(error => { saved.textContent = error.message; });
+
+  async function loadHistory() {
+    history.textContent = 'Loading…';
+    try {
+      const draws = await api('draws');
+      history.textContent = draws.length ? '' : 'No draws yet.';
+      for (const draw of draws) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        const delivered = draw.participants.filter(person => ['sent', 'simulated'].includes(person.status)).length;
+        summary.textContent = new Date(draw.date).toLocaleString('en-GB') + ' · ' + delivered + '/' + draw.participants.length + (draw.simulated ? ' simulated' : ' sent');
+        details.append(summary);
+        if (draw.participants.some(person => ['queued', 'sending'].includes(person.status))) {
+          const check = document.createElement('button');
+          check.className = 'secondary';
+          check.textContent = 'Check progress';
+          check.onclick = () => drawProgress(draw.id);
+          details.append(check);
+        }
+        showDeliveries(details, draw);
+        if (draw.participants.some(person => person.status === 'failed')) {
+          const retry = document.createElement('button');
+          retry.className = 'secondary';
+          retry.textContent = 'Retry rejected emails';
+          retry.onclick = async () => {
+            retry.disabled = true;
+            try { await api('draws/' + draw.id + '/retry', {}); drawProgress(draw.id); }
+            catch (error) { retry.textContent = error.message; retry.disabled = false; }
+          };
+          details.append(retry);
+        }
+        history.append(details);
+      }
+    } catch (error) { history.textContent = error.message; }
+  }
+}
+
+let volume = Number(localStorage.getItem('santa-volume') ?? 24);
+let wanted = localStorage.getItem('santa-sound') !== 'off';
+let playing = false;
+let context;
+let master;
+let loop;
+const melody = [
+  [64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+  [65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],
+  [64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
+  [64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],
+  [65,1],[65,1],[65,1],[65,1],[65,1],[64,1],[64,1.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4],
+];
+let nextPhrase;
+
+function updateGain() {
+  if (master) master.gain.setTargetAtTime(volume / 100, context.currentTime, .05);
+}
+
+function note(midi, at, duration, level, type = 'sine') {
+  const oscillator = context.createOscillator();
+  oscillator.type = type;
+  oscillator.frequency.value = 440 * 2 ** ((midi - 69) / 12);
+  const envelope = context.createGain();
+  envelope.gain.setValueAtTime(0, at);
+  envelope.gain.linearRampToValueAtTime(level, at + .028);
+  envelope.gain.exponentialRampToValueAtTime(.0001, at + duration + .25);
+  oscillator.connect(envelope).connect(master);
+  oscillator.start(at);
+  oscillator.stop(at + duration + .28);
+}
+
+function schedule() {
+  if (nextPhrase > context.currentTime + 1) return;
+  let time = Math.max(context.currentTime + .12, nextPhrase);
+  const beat = .46;
+  const start = time;
+  const chords = [[48,55,60],[48,55,64],[48,55,60],[48,55,64],[53,57,60],[48,55,64],[50,57,62],[55,59,62],
+    [48,55,60],[48,55,64],[48,55,60],[48,55,64],[53,57,60],[48,55,64],[55,59,62],[48,55,60]];
+  chords.forEach((chord, bar) => chord.forEach((pitch, index) => note(pitch, start + beat * (bar * 4 + index), 1.1, .075)));
+  for (const [pitch, beats] of melody) {
+    note(pitch, time, Math.min(.95, beats * beat), .18, 'triangle');
+    time += beats * beat;
+  }
+  nextPhrase = time + beat * 2;
+}
+
+async function startMusic() {
+  if (!wanted || playing) return;
+  try {
+    if (!context) {
+      context = new AudioContext();
+      master = context.createGain();
+      master.connect(context.destination);
+      updateGain();
+    }
+    await context.resume();
+    if (!wanted || playing || context.state !== 'running') return;
+    playing = true;
+    if (nextPhrase === undefined) nextPhrase = context.currentTime;
+    schedule();
+    loop = setInterval(schedule, 700);
+    sound.textContent = '♫ Pause music';
+    sound.setAttribute('aria-pressed', 'true');
+  } catch { /* A user gesture can unlock audio in browsers that block autoplay. */ }
+}
+
+document.addEventListener('pointerdown', event => { if (event.target !== sound) startMusic(); });
+document.addEventListener('keydown', event => { if (event.target !== sound) startMusic(); });
+sound.onclick = () => {
+  wanted = !playing;
+  localStorage.setItem('santa-sound', wanted ? 'on' : 'off');
+  if (wanted) { startMusic(); return; }
+  playing = false;
+  clearInterval(loop);
+  context.suspend();
+  sound.textContent = '♫ Play music';
+  sound.setAttribute('aria-pressed', 'false');
+};
+
+function countdown() {
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: 'numeric', day: 'numeric' })
+    .formatToParts(new Date());
+  const part = key => Number(date.find(piece => piece.type === key).value);
+  const year = part('year');
+  const today = Date.UTC(year, part('month') - 1, part('day'));
+  const christmas = Date.UTC(year, 11, 25);
+  const days = ((today > christmas ? Date.UTC(year + 1, 11, 25) : christmas) - today) / 86400000;
+  document.querySelector('#countdown').textContent = days ? '✦ ' + days + (days === 1 ? ' day' : ' days') + ' until Christmas' : '✦ Merry Christmas!';
+}
+countdown();
+setInterval(countdown, 30000);
+
+const snow = document.querySelector('.snow');
+for (let index = 0; index < 38; index++) {
+  const flake = document.createElement('i');
+  const size = 2 + Math.random() * 4;
+  flake.style.cssText = 'left:' + Math.random() * 100 + '%;width:' + size + 'px;height:' + size + 'px;opacity:' +
+    (.2 + Math.random() * .45) + ';animation-duration:' + (8 + Math.random() * 13) + 's;animation-delay:-' + Math.random() * 20 + 's';
+  snow.append(flake);
+}
+view.addEventListener('click', event => {
+  const target = event.target.closest('button');
+  if (target?.dataset.go) connect(target.dataset.go);
+  if (target?.hasAttribute('data-terms')) terms.showModal();
+});
+document.querySelector('#home').onclick = menu;
+document.querySelector('#terms-link').onclick = () => terms.showModal();
+
+start();
+api('config').then(data => {
+  Object.assign(config, data);
+  if (screen === 'auth' && view.querySelector('h1')?.textContent === 'Create account' && config.inviteRequired) {
+    const form = view.querySelector('form');
+    if (!form.querySelector('[name=invite]')) {
+      form.querySelector('[role=alert]').insertAdjacentHTML('beforebegin', '<label>Organizer access code<input name="invite" type="password" required></label>');
+    }
+  }
+}).catch(() => {});
+if (token) api('me').then(data => { account = data.email; if (screen === 'settings') settings(); }).catch(() => {});
+if (navigator.getAutoplayPolicy?.('audiocontext') === 'allowed') startMusic();
+
+
+
+
+
+
+</script>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="top">
+    <button class="brand" id="home"><span>✦</span> North Pole Post</button>
+    <div id="countdown" class="countdown"></div>
+    <button id="sound" class="quiet" aria-pressed="false">♫ Play music</button>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <div class="fly" aria-hidden="true">🦌 🦌 🛷 🎅</div>
+  <footer>North Pole Post <span>✦</span> <button id="terms-link" class="quiet">Terms &amp; Privacy</button></footer>
+  <dialog id="terms">
+    <h2>Terms &amp; Privacy</h2>
+    <p>Only enter the names and email addresses of people who have agreed to participate. Use this service for personal gift exchanges.</p>
+    <p>North Pole Post stores organizer accounts, draw history and saved gifts. Participant addresses are used for individual assignment emails sent through Gmail. The history shows participant names and delivery status. Assignment names are kept on the server while delivery is pending or eligible for retry.</p>
+    <p>The gift catalog links directly to the stores listed on each product. Prices, shipping charges and availability can change. Confirm delivery to your address and total cost at checkout.</p>
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+  <noscript>Enable JavaScript to use North Pole Post.</noscript>
+</body>
+</html>
+
